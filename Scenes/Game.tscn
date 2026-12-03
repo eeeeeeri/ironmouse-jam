@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://s3frhp2agux0"]
+
+[ext_resource type="PackedScene" uid="uid://cv20nlhagik5c" path="res://Scenes/UI/node_2ds.tscn" id="1_xkndl"]
+[ext_resource type="PackedScene" uid="uid://dyqulc1k36w5m" path="res://Scenes/UI/INF.tscn" id="2_u44n3"]
+
+[node name="Game" type="Node2D" unique_id=2080718376]
+
+[node name="Node2D" parent="." unique_id=107175545 instance=ExtResource("1_xkndl")]
+
+[node name="INF" parent="." unique_id=618982234 instance=ExtResource("2_u44n3")]
