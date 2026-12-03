@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cv20nlhagik5c"]
+
+[ext_resource type="Script" uid="uid://c5h80ujo4iumk" path="res://button.gd" id="2_2363d"]
+
+[node name="Node2D" type="Node2D" unique_id=107175545]
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=2047395237]
+
+[node name="Button" type="Button" parent="CanvasGroup" unique_id=18745290]
+offset_left = 24.0
+offset_top = 282.0
+offset_right = 344.0
+offset_bottom = 446.0
+script = ExtResource("2_2363d")
+
+[connection signal="pressed" from="CanvasGroup/Button" to="CanvasGroup/Button" method="_on_pressed"]
