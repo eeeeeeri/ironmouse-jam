@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dyqulc1k36w5m"]
+
+[node name="INF" type="Node2D" unique_id=618982234]
+
+[node name="Money" type="Label" parent="." unique_id=1566567982]
+offset_left = 1046.0
+offset_right = 1152.0
+offset_bottom = 23.0
+text = "Money:"
+
+[node name="HP" type="Label" parent="." unique_id=435426125]
+offset_left = 1046.0
+offset_top = 18.0
+offset_right = 1152.0
+offset_bottom = 41.0
+text = "HP:"
+
+[node name="Unit Cap" type="Label" parent="." unique_id=1495815831]
+offset_left = 1046.0
+offset_top = 36.0
+offset_right = 1152.0
+offset_bottom = 59.0
+text = "Unit Cap:"
+
+[node name="Wave" type="Label" parent="." unique_id=958114531]
+offset_left = 1046.0
+offset_top = 54.0
+offset_right = 1152.0
+offset_bottom = 77.0
+text = "Wave:"

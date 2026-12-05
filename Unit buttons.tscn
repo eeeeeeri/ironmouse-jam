@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://djov8kn8tnvl5"]
+
+[ext_resource type="Script" uid="uid://c5h80ujo4iumk" path="res://Scripts/UI/Tank.gd" id="1_58sa0"]
+[ext_resource type="Script" uid="uid://bm0pjt7m8i3em" path="res://Scripts/UI/Ranger.gd" id="2_mqucg"]
+[ext_resource type="Script" uid="uid://cfp5ggo08sgve" path="res://Scripts/UI/Scoutbutton.gd" id="3_a62if"]
+
+[node name="unit" type="Node2D" unique_id=107175545]
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=2047395237]
+
+[node name="Scout" type="Button" parent="." unique_id=482710370]
+offset_left = 263.0
+offset_top = 597.0
+offset_right = 377.0
+offset_bottom = 649.0
+shortcut_feedback = false
+shortcut_in_tooltip = false
+text = "Scout"
+script = ExtResource("3_a62if")
+
+[node name="Ranger" type="Button" parent="." unique_id=1638079136]
+offset_left = 136.0
+offset_top = 596.0
+offset_right = 250.0
+offset_bottom = 648.0
+text = "Ranger"
+script = ExtResource("2_mqucg")
+
+[node name="Tank" type="Button" parent="." unique_id=18745290]
+offset_left = 6.0
+offset_top = 595.0
+offset_right = 120.0
+offset_bottom = 647.0
+shortcut_feedback = false
+shortcut_in_tooltip = false
+text = "Tank"
+script = ExtResource("1_58sa0")
+
+[connection signal="pressed" from="Scout" to="Scout" method="_on_pressed"]
+[connection signal="pressed" from="Ranger" to="Ranger" method="_on_pressed"]
+[connection signal="pressed" from="Tank" to="Tank" method="_on_pressed"]
