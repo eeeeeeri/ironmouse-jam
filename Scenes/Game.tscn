@@ -1,14 +1,25 @@
 [gd_scene format=3 uid="uid://s3frhp2agux0"]
 
-[ext_resource type="PackedScene" uid="uid://cv20nlhagik5c" path="res://Scenes/UI/node_2ds.tscn" id="1_xkndl"]
 [ext_resource type="PackedScene" uid="uid://dyqulc1k36w5m" path="res://Scenes/UI/INF.tscn" id="2_u44n3"]
 [ext_resource type="PackedScene" uid="uid://c7fg35bl0iykv" path="res://Scenes/Player/player.tscn" id="3_j5yw3"]
+[ext_resource type="PackedScene" uid="uid://cv20nlhagik5c" path="res://Scenes/UI/Scout.tscn" id="4_b2bpf"]
+[ext_resource type="PackedScene" uid="uid://djov8kn8tnvl5" path="res://Scenes/UI/Unit buttons.tscn" id="4_kldst"]
+[ext_resource type="Script" uid="uid://bc2p4v43o5krh" path="res://Scenes/UI/scout.gd" id="5_7lihs"]
 
 [node name="Game" type="Node2D" unique_id=2080718376]
 
-[node name="Node2D" parent="." unique_id=107175545 instance=ExtResource("1_xkndl")]
-
-[node name="INF" parent="." unique_id=618982234 instance=ExtResource("2_u44n3")]
-
 [node name="Player" parent="." unique_id=654714360 instance=ExtResource("3_j5yw3")]
-position = Vector2(628, 286)
+position = Vector2(-3, -11)
+
+[node name="INF" parent="Player" unique_id=618982234 instance=ExtResource("2_u44n3")]
+position = Vector2(-579, -326)
+
+[node name="unit" parent="Player" unique_id=1109586765 instance=ExtResource("4_kldst")]
+position = Vector2(-582, -323)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1538270427]
+
+[node name="Scout" parent="." unique_id=369170078 instance=ExtResource("4_b2bpf")]
+visible = false
+position = Vector2(303, 60)
+script = ExtResource("5_7lihs")
