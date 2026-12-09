@@ -1,7 +1,7 @@
-extends Node2D
-class_name BaseTower
+class_name BaseTower extends Node2D
 
 @onready var health_component: HealthComponent = %HealthComponent
+@onready var hurt_box: Area2D = $HurtBox
 
 @onready var muzzle: Marker2D = $Muzzle
 @onready var attack_timer: Timer = $AttackTimer
@@ -17,7 +17,7 @@ func _ready() -> void:
 
 
 func _on_attack_timer_timeout() -> void:
-	health_component.damage(10)
+	pass
 
 
 func _on_health_component_dead() -> void:
@@ -26,3 +26,7 @@ func _on_health_component_dead() -> void:
 
 func _on_health_component_health_changed(current: float, max: float) -> void:
 	print('(%d/%d)' % [current, max])
+
+
+func _on_hurt_box_got_hit(hitbox: HitBox) -> void:
+	health_component.damage(hitbox.damage)

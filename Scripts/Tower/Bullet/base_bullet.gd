@@ -1,5 +1,4 @@
-extends Node2D
-class_name BaseBullet
+class_name BaseBullet extends Node2D
 
 
 @export var damage		: float

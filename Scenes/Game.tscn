@@ -8,7 +8,7 @@
 [node name="Game" type="Node2D" unique_id=2080718376]
 
 [node name="Player" parent="." unique_id=654714360 instance=ExtResource("3_j5yw3")]
-position = Vector2(-3, -11)
+position = Vector2(-176, -11)
 
 [node name="INF" parent="Player" unique_id=618982234 instance=ExtResource("2_u44n3")]
 position = Vector2(-579, -326)
