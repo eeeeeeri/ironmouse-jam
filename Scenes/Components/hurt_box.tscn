@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dpeetd66pkuop"]
+
+[ext_resource type="Script" uid="uid://c5qeab0cb5vgi" path="res://Scripts/Components/hurt_box.gd" id="1_fuai4"]
+
+[node name="HurtBox" type="Area2D" unique_id=745567055]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_fuai4")
+
+[node name="StaggerTimer" type="Timer" parent="." unique_id=2045442367]
+wait_time = 0.1
