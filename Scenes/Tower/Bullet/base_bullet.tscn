@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://cyhq5puoseiy1"]
-
-[ext_resource type="Script" uid="uid://cx0dt83awmcib" path="res://Scripts/Tower/Bullet/base_bullet.gd" id="1_tjjhb"]
-
-[node name="BaseBullet" type="Node2D" unique_id=1652057066]
-script = ExtResource("1_tjjhb")

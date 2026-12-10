@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b8icnv2jlqy23"]
+
+[ext_resource type="Script" uid="uid://bq05j7u6ttxj8" path="res://Scripts/Tower/attack_area.gd" id="1_0wmox"]
+
+[node name="AttackArea" type="Area2D" unique_id=240403929]
+script = ExtResource("1_0wmox")
+
+[node name="AreaShape" type="CollisionShape2D" parent="." unique_id=1649899794]
+rotation = 4.712389
+debug_color = Color(0.64581084, 0.5223864, 1.92523e-07, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://uy188p54k1ah"]
+
+[ext_resource type="Texture2D" uid="uid://bdvk83e58tutx" path="res://Assets/Sprites/temp/enemy_temp.png" id="1_jcvw6"]
+[ext_resource type="Script" uid="uid://co3lvw5tam2e1" path="res://Scripts/Enemies/enemy.gd" id="1_x1rqp"]
+[ext_resource type="Script" uid="uid://b7nfe8x4jrypm" path="res://Scripts/Components/health_component.gd" id="2_miwey"]
+[ext_resource type="PackedScene" uid="uid://dpeetd66pkuop" path="res://Scenes/Components/hurt_box.tscn" id="2_x1rqp"]
+[ext_resource type="PackedScene" uid="uid://b58pcf47u0nq2" path="res://Scenes/Components/hit_box.tscn" id="4_ubio8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jq8tk"]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ubio8"]
+radius = 48.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3xd07"]
+radius = 48.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1990586320]
+script = ExtResource("1_x1rqp")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1782107282]
+script = ExtResource("2_miwey")
+max_health = 30.0
+metadata/_custom_type_script = "uid://b7nfe8x4jrypm"
+
+[node name="EnemyTemp" type="Sprite2D" parent="." unique_id=832083452]
+texture = ExtResource("1_jcvw6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=736533511]
+shape = SubResource("CircleShape2D_jq8tk")
+
+[node name="HurtBox" parent="." unique_id=745567055 instance=ExtResource("2_x1rqp")]
+
+[node name="StaggerTimer" parent="HurtBox" index="0" unique_id=2045442367]
+wait_time = 0.009999999999999998
+
+[node name="CollisionShape2D" parent="HurtBox" index="1" unique_id=1039996546]
+shape = SubResource("CircleShape2D_ubio8")
+
+[node name="HitBox" parent="." unique_id=2036232836 instance=ExtResource("4_ubio8")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=232977696]
+shape = SubResource("CircleShape2D_3xd07")
+
+[connection signal="dead" from="HealthComponent" to="." method="_on_health_component_dead"]
+[connection signal="got_hit" from="HurtBox" to="." method="_on_hurt_box_got_hit"]
+
+[editable path="HurtBox"]
+[editable path="HitBox"]

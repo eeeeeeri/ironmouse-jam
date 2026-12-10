@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://dyqulc1k36w5m" path="res://Scenes/UI/INF.tscn" id="2_u44n3"]
 [ext_resource type="PackedScene" uid="uid://c7fg35bl0iykv" path="res://Scenes/Player/player.tscn" id="3_j5yw3"]
-[ext_resource type="PackedScene" uid="uid://cb8jxdcplwbc2" path="res://Scenes/Tower/base_tower.tscn" id="4_b2bpf"]
+[ext_resource type="PackedScene" uid="uid://cb8jxdcplwbc2" path="res://Scenes/Towers/shooter_tower.tscn" id="4_b2bpf"]
 [ext_resource type="PackedScene" uid="uid://djov8kn8tnvl5" path="res://Scenes/UI/Unit buttons.tscn" id="4_kldst"]
+[ext_resource type="PackedScene" uid="uid://uy188p54k1ah" path="res://Scenes/Enemies/enemy.tscn" id="5_b2bpf"]
 
 [node name="Game" type="Node2D" unique_id=2080718376]
+y_sort_enabled = true
 
 [node name="Player" parent="." unique_id=654714360 instance=ExtResource("3_j5yw3")]
 position = Vector2(-176, -11)
@@ -20,3 +22,12 @@ position = Vector2(-582, -323)
 
 [node name="BaseTower" parent="." unique_id=1838205404 instance=ExtResource("4_b2bpf")]
 position = Vector2(304, 40)
+
+[node name="Enemy" parent="." unique_id=1990586320 instance=ExtResource("5_b2bpf")]
+position = Vector2(168, 88)
+
+[node name="Enemy2" parent="." unique_id=1007278015 instance=ExtResource("5_b2bpf")]
+position = Vector2(448, -24)
+
+[node name="Enemy3" parent="." unique_id=1767940564 instance=ExtResource("5_b2bpf")]
+position = Vector2(416, -208)

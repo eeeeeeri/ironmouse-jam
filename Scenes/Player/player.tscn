@@ -2,11 +2,6 @@
 
 [ext_resource type="Script" uid="uid://db6flifxd17io" path="res://Scripts/Player/player.gd" id="1_uvnfx"]
 [ext_resource type="Texture2D" uid="uid://ube0c1t2dy8" path="res://Assets/Sprites/temp/player_temp.png" id="2_a3d8c"]
-[ext_resource type="PackedScene" uid="uid://b58pcf47u0nq2" path="res://Scenes/Components/hit_box.tscn" id="3_xpcdj"]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6fhyq"]
-radius = 32.0
-height = 80.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xpcdj"]
 atlas = ExtResource("2_a3d8c")
@@ -42,28 +37,20 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_2awi0"]
-radius = 80.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o5yfb"]
+radius = 48.0
+height = 96.0
 
 [node name="Player" type="CharacterBody2D" unique_id=654714360]
 script = ExtResource("1_uvnfx")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2042617879]
-rotation = -1.5707964
-shape = SubResource("CapsuleShape2D_6fhyq")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=31793229]
+position = Vector2(0, -72)
 sprite_frames = SubResource("SpriteFrames_3xd07")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.9972992
 
-[node name="HitBox" parent="." unique_id=2036232836 instance=ExtResource("3_xpcdj")]
-unique_name_in_owner = true
-position = Vector2(152, -8)
-damage = 10.0
-
-[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=232977696]
-shape = SubResource("CircleShape2D_2awi0")
-
-[editable path="HitBox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2042617879]
+position = Vector2(0, -16)
+shape = SubResource("CapsuleShape2D_o5yfb")
