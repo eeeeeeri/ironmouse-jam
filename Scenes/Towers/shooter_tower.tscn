@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cb8jxdcplwbc2"]
+
+[ext_resource type="Script" uid="uid://64kywwrhiow3" path="res://Scripts/Tower/shooter_tower.gd" id="1_04462"]
+[ext_resource type="Script" uid="uid://b7nfe8x4jrypm" path="res://Scripts/Components/health_component.gd" id="2_wcade"]
+[ext_resource type="Texture2D" uid="uid://dmcwsd6r2k6dk" path="res://Assets/Sprites/temp/tower.png" id="3_2awi0"]
+[ext_resource type="Script" uid="uid://bp1chssx02ogy" path="res://Scripts/Components/shooter_component.gd" id="3_ip487"]
+[ext_resource type="PackedScene" uid="uid://dpeetd66pkuop" path="res://Scenes/Components/hurt_box.tscn" id="3_wmiv8"]
+[ext_resource type="PackedScene" uid="uid://bb0h7qc6c074t" path="res://Scenes/Towers/Bullets/bullet.tscn" id="4_at53x"]
+[ext_resource type="PackedScene" uid="uid://b8icnv2jlqy23" path="res://Scenes/Towers/attack_area.tscn" id="5_2m1o3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3xd07"]
+radius = 32.0
+height = 112.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0wmox"]
+radius = 200.0
+height = 500.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jq8tk"]
+radius = 32.0
+height = 112.0
+
+[node name="ShooterTower" type="StaticBody2D" unique_id=715096537]
+script = ExtResource("1_04462")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=112328457]
+unique_name_in_owner = true
+script = ExtResource("2_wcade")
+max_health = 100.0
+metadata/_custom_type_script = "uid://b7nfe8x4jrypm"
+
+[node name="ShooterComponent" type="Node" parent="." unique_id=1596633098 node_paths=PackedStringArray("attack_timer", "muzzle")]
+unique_name_in_owner = true
+script = ExtResource("3_ip487")
+attack_timer = NodePath("../AttackTimer")
+muzzle = NodePath("../Muzzle")
+bullet_scene = ExtResource("4_at53x")
+bullet_speed = 1000.0
+metadata/_custom_type_script = "uid://bp1chssx02ogy"
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=239892358]
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=149983846]
+position = Vector2(0, -144)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=518066400]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_3xd07")
+
+[node name="Tower" type="Sprite2D" parent="." unique_id=1074436353]
+position = Vector2(0, -72)
+texture = ExtResource("3_2awi0")
+
+[node name="AttackArea" parent="." unique_id=240403929 instance=ExtResource("5_2m1o3")]
+unique_name_in_owner = true
+
+[node name="AreaShape" parent="AttackArea" index="0" unique_id=1649899794]
+shape = SubResource("CapsuleShape2D_0wmox")
+
+[node name="HurtBox" parent="." unique_id=745567055 instance=ExtResource("3_wmiv8")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" parent="HurtBox" index="1" unique_id=1039996546]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_jq8tk")
+
+[connection signal="dead" from="HealthComponent" to="." method="_on_health_component_dead"]
+[connection signal="health_changed" from="HealthComponent" to="." method="_on_health_component_health_changed"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="updated_enemy_queue" from="AttackArea" to="." method="_on_attack_area_updated_enemy_queue"]
+[connection signal="got_hit" from="HurtBox" to="." method="_on_hurt_box_got_hit"]
+
+[editable path="AttackArea"]
+[editable path="HurtBox"]

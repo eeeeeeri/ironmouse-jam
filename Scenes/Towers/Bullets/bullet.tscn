@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bb0h7qc6c074t"]
+
+[ext_resource type="Texture2D" uid="uid://cvaps4l7cba75" path="res://Assets/Sprites/temp/bullet_temp.png" id="1_stufv"]
+[ext_resource type="Script" uid="uid://b8clv1s65vqx5" path="res://Scripts/Tower/Bullet/bullet.gd" id="2_fends"]
+[ext_resource type="PackedScene" uid="uid://b58pcf47u0nq2" path="res://Scenes/Components/hit_box.tscn" id="3_rjyww"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ekme"]
+radius = 16.0
+
+[node name="Bullet" type="Sprite2D" unique_id=289397768]
+texture = ExtResource("1_stufv")
+script = ExtResource("2_fends")
+
+[node name="HitBox" parent="." unique_id=2036232836 instance=ExtResource("3_rjyww")]
+damage = 10.0
+
+[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=232977696]
+shape = SubResource("CircleShape2D_5ekme")
+
+[connection signal="hit" from="HitBox" to="." method="_on_hit_box_hit"]
+
+[editable path="HitBox"]

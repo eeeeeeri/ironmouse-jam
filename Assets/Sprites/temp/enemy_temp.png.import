@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ube0c1t2dy8"
-path="res://.godot/imported/player_temp.png-4b1bf102d3bb5273a3f2d7e084746513.ctex"
+uid="uid://bdvk83e58tutx"
+path="res://.godot/imported/enemy_temp.png-985a97286c666323c8c9e85c4cf822bc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/player_temp.png"
-dest_files=["res://.godot/imported/player_temp.png-4b1bf102d3bb5273a3f2d7e084746513.ctex"]
+source_file="res://Assets/Sprites/temp/enemy_temp.png"
+dest_files=["res://.godot/imported/enemy_temp.png-985a97286c666323c8c9e85c4cf822bc.ctex"]
 
 [params]
 

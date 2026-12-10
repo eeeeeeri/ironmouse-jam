@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dpeetd66pkuop"]
+
+[ext_resource type="Script" uid="uid://c5qeab0cb5vgi" path="res://Scripts/Components/hurt_box.gd" id="1_fuai4"]
+
+[node name="HurtBox" type="Area2D" unique_id=745567055]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_fuai4")
+
+[node name="StaggerTimer" type="Timer" parent="." unique_id=2045442367]
+wait_time = 0.5
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1039996546]
+debug_color = Color(0, 0.6490518, 0.17034218, 0.41960785)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="StaggerTimer" to="." method="_on_stagger_timer_timeout"]
