@@ -32,13 +32,15 @@ shape = SubResource("CircleShape2D_jq8tk")
 [node name="HurtBox" parent="." unique_id=745567055 instance=ExtResource("2_x1rqp")]
 
 [node name="StaggerTimer" parent="HurtBox" index="0" unique_id=2045442367]
-wait_time = 0.009999999999999998
+wait_time = 0.00999999999999999
 
 [node name="CollisionShape2D" parent="HurtBox" index="1" unique_id=1039996546]
 shape = SubResource("CircleShape2D_ubio8")
 
 [node name="HitBox" parent="." unique_id=2036232836 instance=ExtResource("4_ubio8")]
 unique_name_in_owner = true
+collision_layer = 4
+collision_mask = 4
 
 [node name="CollisionShape2D" parent="HitBox" index="0" unique_id=232977696]
 shape = SubResource("CircleShape2D_3xd07")

@@ -9,3 +9,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_hit_box_hit() -> void:
 	queue_free()
+
+
+func _on_despawn_timer_timeout() -> void:
+	queue_free()

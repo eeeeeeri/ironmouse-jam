@@ -12,4 +12,4 @@ func shoot(target_position: Vector2):
 	bullet.global_position = muzzle.global_position
 	bullet.rotation = (muzzle.global_position - target_position).angle()
 	bullet.speed = bullet_speed
-	get_tree().root.add_child(bullet)
+	get_tree().root.get_child(0).add_child(bullet)

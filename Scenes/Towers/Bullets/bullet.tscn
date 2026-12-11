@@ -17,6 +17,11 @@ damage = 10.0
 [node name="CollisionShape2D" parent="HitBox" index="0" unique_id=232977696]
 shape = SubResource("CircleShape2D_5ekme")
 
+[node name="DespawnTimer" type="Timer" parent="." unique_id=1303336461]
+wait_time = 5.0
+one_shot = true
+
 [connection signal="hit" from="HitBox" to="." method="_on_hit_box_hit"]
+[connection signal="timeout" from="DespawnTimer" to="." method="_on_despawn_timer_timeout"]
 
 [editable path="HitBox"]
